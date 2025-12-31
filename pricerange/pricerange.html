@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main{
+            height: 50%;
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 40px;
+            /* border: 1px solid black; */
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            background-color: orange;
+            position: relative;
+        }
+        .inner1{
+            width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="main"> 
+        <h1>Price Range Slider</h1>
+        <div class="inner1">
+        Minimum price<input type="number" name="minprice">
+        Maximum price<input type="number" name="maxprice">
+        </div>
+        <div class="inner2">
+            <input type="range" min="0" max="100000" value="25000" name="minrange">
+            <input type="range" min="0" max="100000" value="75000" name="maxrange">           
+        </div>
+    </div>
+    <script>
+        const minprice=document.querySelector('input[name="minprice"]');
+        const maxprice=document.querySelector('input[name="maxprice"]');
+        const minrange=document.querySelector('input[name="minrange"]');
+        const maxrange=document.querySelector('input[name="maxrange"]');
+
+        let min=0;
+        let max=100000;
+        minrange.addEventListener('input',e=>{
+        // console.log(minrange.value,maxrange.value,minprice,maxprice);
+            minprice.value=minrange.value;
+            min=minrange.value;
+            if(Number(min)>=Number(max)){
+                minrange.value=Number(max)-1000;
+                minprice.value=minrange.value;
+                min=minrange.value;
+            }
+        })
+        maxrange.addEventListener('input',e=>{
+            maxprice.value=maxrange.value;
+            max=maxrange.value;
+            if(Number(min)>=Number(max)){
+                maxrange.value=Number(min)+1000;
+                maxprice.value=maxrange.value;
+                max=maxrange.value;
+            }
+        })
+
+        minprice.addEventListener('input',e=>{
+            minrange.value=minprice.value;
+            min=minprice.value;
+            if(Number(min)>=Number(max)){
+                minprice.value=Number(max)-1000;
+                minrange.value=minprice.value;
+                min=minprice.value;
+            }
+        })
+        
+        maxprice.addEventListener('input',e=>{
+            maxrange.value=maxprice.value;
+            max=maxprice.value;
+            if(Number(min)>=Number(max)){
+                maxprice.value=Number(min)+1000;
+                maxrange.value=maxprice.value;
+                max=maxprice.value;
+            }
+        })
+    </script>
+</body>
+</html>

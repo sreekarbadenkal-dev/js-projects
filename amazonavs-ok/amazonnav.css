@@ -1,0 +1,214 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    width: 100vw;
+
+}
+
+nav{
+    height: 60px;
+    width: 100%;
+    background-color: #131921;
+    display: flex;
+    font-family: "Amazon Ember",Arial,sans-serif;
+
+
+}
+
+.logo{
+    width: 10%;
+    height: 100%;
+    /* padding: 0px 0px 0px 8px; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.img{
+    height: 43px;
+    width: 108px;
+    background-image: url('https://m.media-amazon.com/images/G/31/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546381437_.png');
+    background-position: 0px -116.5px ;
+    background-repeat: no-repeat;
+}
+
+.in{
+    height: 40px;
+    width: auto;
+    color:#fff;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo svg{
+    height: 90%;
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    fill: white;
+}
+
+.location{
+    width: 18%;
+    height: 100%;
+    /* background-color:red; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.locimg{
+    height: 30px;
+    width: 30px;
+    background-image: url('https://m.media-amazon.com/images/G/31/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546381437_.png');
+    background-position: -63px -333px;
+}
+
+.add{
+    display: flex;
+    flex-direction: column;
+}
+.add span{
+    color: #fff;
+    text-wrap: no-wrap;
+}
+
+.s1{
+    font-size:small;
+    font-weight: 200;
+}
+
+.s2{
+    font-size: small;
+    font-weight: 700;
+}
+.search{
+    width: 42%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.category-select{
+    height: 70%;
+    width: 90%;
+    border-radius: 5px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.category-select select{
+    height: 100%;
+    width: 15%;
+    border: none;
+    background-color: #E6E6E6;
+    border-radius: 5px 0px 0px 5px;
+    padding: 0px 8px 0px 8px;
+    border-right: grey;
+}
+
+.category-select input{
+    height:100%;
+    width:75%;
+    display:flex;
+    padding:8px;
+    border: none;
+    font-weight: 500;
+    font-size: medium;
+}
+.outer{
+    height: 100%;
+    width: 11%;
+    background-color: #F3A847;
+    border-radius: 0px 5px 5px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mag{
+    height: 30px;
+    width: 40px;
+    background-image: url('https://m.media-amazon.com/images/G/31/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546381437_.png');
+    background-position: 0px -285px;
+
+}
+
+.lang{
+    width: 5%;
+    height: 100%;
+}
+
+.acc{
+    width: 7.5%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0px 0px 0px 5px;
+}
+.a1{
+    font-size: small;
+    font-weight: 400;
+    color: white;
+}
+.a2{
+    font-size: small;
+    font-weight: 700;
+    color: white;
+
+}
+
+.orders{
+    width: 7.5%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 0px 0px 10px;
+}
+
+.o1{
+    font-size: small;
+    font-weight: 400;
+    color: white;
+}
+.o2{
+    font-size: small;
+    font-weight: 700;
+    color: white;
+
+}
+
+.cart{
+    width: 10%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px;
+}
+
+.cartimg{
+    height: 50px;
+    width: 50px;
+    background-image: url('https://m.media-amazon.com/images/G/31/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546381437_.png');
+    background-position: 0px -325px;
+}
+span{
+    color: white;
+    font-size: medium;
+    font-weight: 700;
+}

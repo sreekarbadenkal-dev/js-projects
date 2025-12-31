@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background-color: lightskyblue;
+        }
+        h1{
+            margin-bottom: 20px;
+        }
+       table {
+            border-collapse: collapse;
+        }
+        td {
+            border: 1px solid black;
+            padding: 5px;
+             width: 64px;
+            height: 20px;
+            color: black;
+            font-size: medium;
+            font-weight: 700;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Basic Arith Works to use start with = eg "=a1+B1"</h1>
+    <table class="excel"></table>
+</body>
+<script>
+    bdy=document.body
+    excel=document.querySelector('.excel')
+    
+    for(let i=0;i<25;i++){
+        let trow=""
+        for(let j=0;j<16;j++){
+            if(i===0 && j>0)
+                trow+=`<td>${String.fromCharCode('A'.charCodeAt(0)+(j-1))}</td>`
+            else if(j===0 && i>0)
+                trow+=`<td>${i}</td>`
+            else
+                trow+=`<td contenteditable="true" name="${String.fromCharCode('A'.charCodeAt(0)+(j-1))+""+i}"></td>`
+        }
+        
+        excel.innerHTML+=`<tr>${trow}</tr>`
+    }
+    let inp
+    let obj={}
+
+    excel.addEventListener('blur',e=>{
+        if(e.target.matches('td[contenteditable="true"]')){
+            let inp=e.target.getAttribute('name')
+            let text=e.target.innerText.trim()
+            if(text[0]!='='){
+                obj[inp]=text
+                console.log(inp,obj);
+                return
+            }
+            formula=text.substring(1);
+            let refs = formula.match(/[A-Z]+[0-9]+/gi);
+            if(refs!=null){
+                for(let ref of refs ){
+                    let upref=ref.toUpperCase()
+                    let val=obj[upref]||0
+                    formula=formula.replaceAll(ref,val)
+                }
+            }
+
+            try{
+                let res=eval(formula)
+                obj[inp]=res
+                e.target.innerText=res
+            }catch (err){
+                obj[inp]="ERROR"
+                e.target.innerText="ERROR"
+        }
+                
+            // console.log(inp,obj);
+            // console.log(refs);
+            
+                        
+        }
+    },true)
+   
+</script>
+</html>

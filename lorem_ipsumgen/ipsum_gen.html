@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            /* justify-content: center; */
+            flex-direction: column;
+            gap: 20px;
+            background-color: #f0f0f0;
+        }
+        .header{
+            height: 10%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #f0f0f0;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1{
+            color: blueviolet;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        form{
+            /* height: 85%; */
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            border: #f0f0f0 1px solid;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            padding: 10px;
+            background-color: blueviolet;
+        }
+        .para, .wordsperpara, .tags, .submit, .textarea{
+            height: fit-content;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: #f0f0f0 1px solid;
+            box-shadow: 0 8px 20px rgba(40, 0, 70, 0.35);
+            border-radius: 10px;
+            padding: 10px;
+            background-color: #fff;
+        }
+        .para span, .wordsperpara span, .tags span{
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: blueviolet;
+        }
+        .disp{
+            font-size: 1rem;
+            font-weight: bold;
+            color: blueviolet;
+            text-align: center;
+        }
+        .tags select{
+            height: 40px;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+            color: blueviolet;
+            border: none;
+            box-shadow: 0 0 5px rgba(40, 0, 70, 0.35);
+            border-radius: 5px;
+            padding: 5px;
+        }
+        .submit{
+            padding: 0;
+            margin: 0;
+        }
+        .submit input{
+            height: 40px;
+            width: 100%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: blueviolet;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            box-shadow: rgba(40, 0, 70, 0.35);
+        }
+        .textarea {
+            height: 200px;
+            width: 100%;
+            font-weight: bold;
+            color: blueviolet;
+            border: 1px solid blueviolet;
+            border-radius: 5px;
+            padding: 10px;
+            resize: none;
+            border: none;
+            overflow-y: auto
+        }
+        .disp{
+            text-align: right;
+            width: auto;
+            min-width: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+    <h1>
+        Lorem Ipsum Generator
+    </h1>
+    </div>
+    <form action="">
+        <div class="para">
+            <span>Paragraphs:<span class="disp"></span></span>
+            <input type="range" min="1" max="20" >
+        </div>
+        <div class="wordsperpara">
+            <span>Words per paragraph:<span class="disp"></span></span>
+            <input type="range" min="10" max="100" >
+        </div>
+        <div class="tags">
+            <span>HTML Tags:</span>
+            <select name="tags" id="">
+                <option value="p">&lt;p&gt;</option>
+                <option value="h1">&lt;h1&gt;</option>
+                <option value="h2">&lt;h2&gt;</option>
+                <option value="h3">&lt;h3&gt;</option>
+                <option value="h4">&lt;h4&gt;</option>
+                <option value="h5">&lt;h5&gt;</option>
+                <option value="h6">&lt;h6&gt;</option>
+            </select>
+        </div>
+        <div class="submit">
+            <input type="submit" value="Generate Lorem Ipsum">
+        </div>
+        <div class="textarea">
+           
+        </div>
+    </form>
+    <script>
+        const disp=document.querySelectorAll('.disp');
+        const ranges=document.querySelectorAll('input[type="range"]');
+        let para=1
+        let words=10;
+        document.addEventListener('DOMContentLoaded',e=>{
+            ranges.forEach((range, index) => {
+                range.addEventListener('input',e=>{
+                    disp[index].innerText=range.value;
+                    if(index===0){
+                        para=range.value;
+                         }
+                    else{
+                        words=range.value;
+                    }
+            })
+        })
+        })
+    
+        const submit=document.querySelector('.submit input');
+        const textarea=document.querySelector('.textarea');
+        const select=document.querySelector('.tags select');
+        let tag='p'
+        select.addEventListener('change',e=>{
+            // console.log(select.value);
+            tag=select.value;
+        })
+
+
+        const loremWords = [
+        "lorem","ipsum","dolor","sit","amet","consectetur","adipiscing","elit",
+        "sed","do","eiusmod","tempor","incididunt","ut","labore","et","dolore",
+        "magna","aliqua"
+        ];
+
+        function genword(c){
+            let res=[];
+            for(let i=0;i<c;i++){
+                res.push(loremWords[i%loremWords.length])
+            }
+            return res.join(' ');
+        }
+
+        submit.addEventListener('click',e=>{
+                e.preventDefault();
+                let lor=""
+                for(let i=0;i<para;i++){
+                    let txt=genword(words)
+                    lor+=`<${tag}>${txt}</${tag}>\n\n`;
+                }
+                textarea.innerHTML+=lor;
+            }
+            )            
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        form {
+            width: 40%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+        }
+        input, select, textarea {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form onsubmit="return validateForm()">
+        <label for="userid">User ID:</label>
+        <input type="text" id="userid" onblur="validateUserId()">
+        <div class="error" id="useridError"></div>
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" onblur="validatePassword()">
+        <div class="error" id="passwordError"></div>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" onblur="validateEmail()">
+        <div class="error" id="emailError"></div>
+        
+        <label for="country">Country:</label>
+        <select id="country">
+            <option value="">Please select</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+        </select>
+        <div class="error" id="countryError"></div>
+        
+        <button type="submit">Submit</button>
+    </form>
+    
+    <script>
+        function validateUserId() {
+            let userid = document.getElementById("userid").value;
+            document.getElementById("useridError").innerHTML = userid.length >= 5 ? "" : "User ID must be at least 5 characters.";
+        }
+        
+        function validatePassword() {
+            let password = document.getElementById("password").value;
+            let actpass = "123456";
+            document.getElementById("passwordError").innerHTML = password.length >= 6 ? (password == actpass ? "" : "Incorrect password") : "Password must be at least 7 characters.";
+        }
+        
+        function validateEmail() {
+            let email = document.getElementById("email").value;
+            let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            document.getElementById("emailError").innerHTML = regex.test(email) ? "" : "Invalid email format.";
+        }
+        
+        function validateForm() {
+            validateUserId();
+            validatePassword();
+            validateEmail();
+            return document.querySelectorAll(".error:empty").length === 3;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            padding: 10px;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            overflow-x: hidden;
+
+        }
+        div{
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        div img{
+            height: 100%;
+            width: 80%;
+        }
+        div img:active{
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <script>
+        async function pokecards() {
+            bdy=document.body
+            let res=await fetch('https://api.tcgdex.net/v2/en/sets/swsh3')
+            let data=await res.json()
+            console.log(data.cards[0].image+"/medium.webp")
+            for(let i=0;i<data.cards.length;i++){
+                let img=data.cards[i].image+"/high.webp"
+                console.log(img);
+                bdy.innerHTML+=`<div>
+                        <img src="${img}" alt="">
+                    </div>`
+            }
+        }
+        pokecards()
+
+    </script>
+</body>
+</html>

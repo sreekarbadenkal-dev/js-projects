@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: lightblue;
+            text-align: center;
+        }
+        h2 {
+            color: #0000FF;
+            text-decoration: underline;
+        }
+        table {
+            margin: auto;
+            width: 50%;
+            background-color: white;
+            border: 2px solid black;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+        input[type="submit"], input[type="reset"] {
+            width: 45%;
+            background-color: green;
+           
+            border: none;
+            padding: 20px;
+            cursor: pointer;
+            margin: 10px
+        }
+        input[type="reset"] {
+            background-color: red;
+            margin: 10px
+        }
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form>
+        <table>
+            <tr><td>First Name:</td><td><input type="text" required></td></tr>
+            <tr><td>Last Name:</td><td><input type="text" required></td></tr>
+            <tr><td>Email:</td><td><input type="email" required></td></tr>
+            <tr><td>Mobile:</td><td><input type="tel" pattern="[0-9]{10}" required></td></tr>
+            <tr><td>Gender:</td>
+                <td><input type="radio" name="gender" required> Male <input type="radio" name="gender"> Female</td></tr>
+            <tr><td>Date of Birth:</td>
+                <td><input type="text" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" required></td></tr>
+            <tr><td>Address:</td><td><textarea rows="3" required></textarea></td></tr>
+            <tr><td>City:</td><td><input type="text" required></td></tr>
+            <tr><td>Pin Code:</td><td><input type="text" pattern="[0-9]{6}" required></td></tr>
+            <tr><td>State:</td><td><input type="text" required></td></tr>
+            <tr><td>Country:</td>
+                <td>
+                    <select required>
+                        <option value="India">India</option>
+                        <option value="USA">USA</option>
+                        <option value="UK">UK</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                    </select>
+                </td>
+            </tr>
+            <tr><td>Hobbies:</td>
+                <td><input type="checkbox"> Drawing <input type="checkbox"> Singing <input type="checkbox"> Dancing <input type="checkbox"> Sketching</td></tr>
+            <tr><td>Qualification:</td>
+                <td><input type="radio" name="edu"> 10th <input type="radio" name="edu"> 12th <input type="radio" name="edu"> Bachelors <input type="radio" name="edu"> Masters <input type="radio" name="edu"> PhD</td></tr>
+            <tr class="center">
+                <td colspan="2"><input type="submit" value="Submit"> <input type="reset" value="Reset"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

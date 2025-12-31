@@ -1,0 +1,105 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    /* justify-content: center; */
+    /* align-items: center; */
+    height: 100vh;
+    flex-direction: column;
+    gap: 100px;
+}
+.progress_bar{
+    margin-top: 10px;
+    width: 100%;
+    height: 100px;
+    position: relative;
+}
+.progress_bar ul{
+    height: 100%;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+}
+.progress_bar ul li{
+    height: 100%;
+    width: 25%;
+    display: flex;
+    justify-content:center;
+}
+.nodes{
+    height: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: grey;
+    transition: background-color 1s ease;
+    border-radius: 50%;
+    z-index: 1000;
+    color: white;
+    
+}
+.line{
+    width: 100%;
+    height: 5px;
+    background-color: grey;
+    position: absolute;
+    top: 50%;
+}
+
+
+.nodes.active {
+    /* transition: background-color 1s ease; */
+    background-color: blue;
+}
+
+
+/* .nodes.unactive {
+    transition: background-color 1s ease;
+    background-color: grey;
+} */
+.text h1{
+    color: black;
+    font-size: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.text{
+    /* background-color: red; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.buttons{
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: row;
+    padding: 5px;
+    gap: 10px;
+}
+
+.buttons button{
+    padding: 10px;
+    font-size: medium;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    width: 10%;
+}  
+.buttons button:first-child{
+    background-color: green;
+    color: white;
+}
+.buttons button:last-child{
+    background-color: red;
+    color: white;
+}
+.buttons button:hover{
+    transform: scale(1.05);
+}

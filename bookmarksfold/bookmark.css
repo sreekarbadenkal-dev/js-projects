@@ -1,0 +1,169 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+}
+nav{
+    height: 10%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #555454;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.main{
+    height: 90%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.operations{
+    height: 15%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    gap: 20px;
+}
+.operations input{
+    height: 50%;
+    width: 50%;
+    font-size: 1.2rem;
+    padding: 5px;
+    border: 2px solid black;
+    border-radius: 5px;   
+}
+.operations button[name="addbookmark"]{
+    height: 50%;
+    width: 10%;
+    font-size: 1.2rem;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: green;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: #555454 2px 2px 5px;
+    color: #fff;
+}
+.operations button[name="removeall"]{
+    height: 50%;
+    width: 10%;
+    font-size: 1.2rem;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: #555454 2px 2px 5px;
+    color: #fff;
+}
+.operations button:hover{
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+}
+.operations button:active{
+    transform: scale(0.95);
+    transition: all 0.1s ease-in-out;
+}
+.bookmarklist{  
+    height: 85%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.bookmarklist ul{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    list-style-type: none;
+    gap: 10px;
+    flex-direction: column;
+}
+.bookmarklist ul li{
+    height: 70px;
+    width: 70%;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    background-color: rgb(0, 238, 255);
+    gap: 10px;
+    padding: 10px;
+}
+.bookmarklist ul li span:first-child{
+    height: 100%;
+    width: 80%;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 1.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+}
+
+.bookmarklist ul li span:last-child{
+    height: 100%;
+    width: 20%;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 1.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    gap: 10px;
+}
+    
+
+.bookmarklist ul li button[name="edit"]{
+    height: 100%;
+    width: 50%;
+    font-size: 1.2rem;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: green;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding : 5px;
+}
+.bookmarklist ul li button[name="delete"]{
+    height: 100%;
+    width: 50%;
+    font-size: 1.2rem;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 10px;
+}
+.bookmarklist ul li button:hover{
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+}
+.bookmarklist ul li button:active{
+    transform: scale(0.95);
+    transition: all 0.1s ease-in-out;
+}

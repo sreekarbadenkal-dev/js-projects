@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            height: 30%;
+            width: 60%;
+            background-color: grey;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .title{
+            display: flex;
+            align-items: center;
+        }
+        .inputs{
+            height: 40%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .fields{
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+        .fields span{
+            width: 20%;
+        }
+        .fields input{
+            border-radius: 5px;
+            border: none;
+        }
+        .submit{
+            height: 30%;
+            width: 40%;
+            border-radius: 10px;
+            background-color: red;
+            display: flex;
+            align-items: center;
+            /* justify-content: center; */
+            padding: 5px;
+        }
+        .submit button{
+            background-color: transparent;
+            border: none;
+            height: 90%;
+            width: 90%;
+            color: white;
+            
+        }
+        .load{
+            display: none;
+            width: 30%;
+            aspect-ratio: 1/1;
+            background-color: transparent;
+            border-radius: 50%;
+            border: 5px solid red;
+            border-top: 5px solid blue;
+            animation:loading;
+            animation-duration: 1000ms;
+            animation-iteration-count: infinite;
+        }
+        @keyframes loading{
+            from{
+                rotate: 0deg;
+            }
+            to{
+                rotate: 360deg;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="title">
+            <h1>Hi, There</h1>
+        </div>
+        <div class="inputs">
+            <div class="fields">
+                <span>Username:</span><input type="username" name="username" >
+            </div>
+            <div class="fields">
+                 <span>Password:</span><input type="password" name="pass" >
+            </div>
+        </div>
+        <div class="submit">
+            <button>SUBMIT</button>
+            <div class="load"></div>
+        </div>
+        
+    </div>
+
+    <script>
+        submit=document.querySelector('.submit button')
+        console.log(submit);
+        
+        submit.addEventListener('click',e=>{
+            document.querySelector(".load").style.display="flex"
+            setTimeout(_=>{
+                location.reload();
+            },5000)
+        })
+        
+    </script>
+</body>
+</html>

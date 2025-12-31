@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spotify Top Navbar Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+      /* RESET + BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR LAYOUT */
+.navbar {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  gap: 1rem;
+}
+
+/* LEFT SECTION */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.logo {
+  width: 32px;
+  height: 32px;
+}
+.icon-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* SEARCH BAR */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #1e1e1e;
+  padding: 0.4rem 0.6rem;
+  border-radius: 20px;
+  width: 300px;
+}
+.search-icon {
+  margin-right: 0.5rem;
+  opacity: 0.7;
+}
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+/* RIGHT SECTION */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-right a {
+  color: #b3b3b3;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.nav-right a:hover {
+  color: white;
+}
+.divider {
+  width: 1px;
+  height: 20px;
+  background: #333;
+}
+.login-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* 🧭 RESPONSIVE DESIGN */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .search-box {
+    width: 180px;
+  }
+  .nav-right a:nth-child(1),
+  .nav-right a:nth-child(2),
+  .nav-right a:nth-child(3) {
+    display: none; /* hide Premium, Support, Download */
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .search-box {
+    display: none; /* hide search bar on mobile */
+  }
+  .nav-right a {
+    display: none; /* hide all text links */
+  }
+  .login-btn {
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <!-- Left Section -->
+    <div class="nav-left">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify Logo" class="logo">
+      <button class="icon-btn">🏠</button>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="What do you want to play?">
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="nav-right">
+      <a href="#">Premium</a>
+      <a href="#">Support</a>
+      <a href="#">Download</a>
+      <div class="divider"></div>
+      <a href="#">Install App</a>
+      <a href="#">Sign up</a>
+      <button class="login-btn">Log in</button>
+    </div>
+  </header>
+</body>
+</html>
